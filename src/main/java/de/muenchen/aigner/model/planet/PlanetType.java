@@ -2,12 +2,12 @@ package de.muenchen.aigner.model.planet;
 
 // Enum (Lava, Wald, etc.)
 public enum PlanetType {
-    DESERT(Habitability.HARSH, 40,80,50, 30,70),
-    FOREST(Habitability.EXCELLENT, 60,100,40, 20,40),
-    LAVA(Habitability.HOSTILE, 30, 70, 15,70,100),
-    ICE(Habitability.HARSH, 40, 90, 30, -100, 0),
-    GAS_GIANT(Habitability.HOSTILE, 150, 300, 20, 30, 50),
-    OCEAN(Habitability.DECENT, 50, 110, 25, 5, 20);
+    DESERT(Habitability.HARSH, 80,40,50, 30,70),
+    FOREST(Habitability.EXCELLENT, 100,60,40, 20,40),
+    LAVA(Habitability.HOSTILE, 70, 30, 15,70,100),
+    ICE(Habitability.HARSH, 90, 40, 30, -100, 0),
+    GAS_GIANT(Habitability.HOSTILE, 300, 150, 20, 30, 50),
+    OCEAN(Habitability.DECENT, 110, 50, 25, 5, 20);
 
     public enum Habitability{
         HOSTILE, HARSH, DECENT, EXCELLENT

@@ -14,20 +14,47 @@ public class Planet {
     private int actualSize;
     private double actualTemperature;
     private long population;
-
-    Random random = new Random();
+    private double x, y, z;
 
     private Map<ResourceType, Integer> resources;
 
-    public Planet(PlanetType planetType) {
+    public Planet(String name, PlanetType planetType, double x, double y, double z) {
         this.id = idCounter++;
-        this.name = ""; // TODO Namen generieren
+        this.name = name;
         this.planetType = planetType;
 
+        this.x = x;
+        this.y = y;
+        this.z = z;
+
+        Random random = new Random();
+
+
+
         this.actualSize = random.nextInt((planetType.getMaxSize() - planetType.getMinSize() + 1)) + planetType.getMinSize();
-        this.actualTemperature =  random.nextDouble((planetType.getTemp_max() - planetType.getTemp_min() + 1)) + planetType.getTemp_min();
+        double tempRange = planetType.getTemp_max() - planetType.getTemp_min();
+        this.actualTemperature = planetType.getTemp_min() + (random.nextDouble() * tempRange);
         this.population = 0; // TODO Population berechnen anhand von bewohnbarkeit und unterschiedliche Bevölkerungsgruppen wahrscheinlich Map
         this.resources = new HashMap<>(); // TODO random berechenn welche Resource vorhadnen ist
 
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getPlanetType() {
+        return planetType.toString();
+    }
+
+    public double getX() {
+        return x;
+    }
+    public double getY() {
+        return y;
+    }
+
+    public double getZ() {
+        return z;
     }
 }
