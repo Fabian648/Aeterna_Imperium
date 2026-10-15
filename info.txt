@@ -1,0 +1,98 @@
+================================================================================
+PROJECT BRIEFING: AETERNA IMPERIUM
+================================================================================
+
+1. VISION & CORE CONCEPT
+--------------------------------------------------------------------------------
+Aeterna Imperium is an open-source, scalable 4X grand strategy game built in
+Java. It fuses the grimdark aesthetics/politics of Warhammer 40,000 with the
+empire-building and galaxy scale of Stellaris.
+
+Key Gameplay Mechanics:
+- Playable Faction: Imperium of Man (Emperor seated on a central capital world;
+  capital location can be moved).
+- Scale: Massive 3D galaxy with 10,000 to 100,000+ procedurally generated planets.
+- Factions: Modular AI & player factions (Humans, Orks, Necromancers, etc.).
+- Expansion & Rule: Settle, exploit, terraform, or build new planets.
+- Governance: Automation via Districts assigned to AI Governors to curb
+  micromanagement over thousands of worlds.
+- Logistical Model: Centralized resource pool with simple, automatic logistics
+  driven by transit loss / distance efficiency modifiers instead of simulating
+  individual freighters.
+- Economy:
+  * Energy, Water, Food, Power (influence/authority resource)
+  * Ores: Iron, Gold, Diamond, Uranium, etc.
+- Events: Dynamic, narrative text events with emergent consequences (Stellaris style).
+- User Interface: CLI / console-first architecture decoupled from logic,
+  designed to allow an eventual drop-in replacement with a 3D engine (e.g. LibGDX,
+  jMonkeyEngine).
+
+
+2. TECH STACK & ARCHITECTURAL PATTERNS
+--------------------------------------------------------------------------------
+- Language: Java 21+
+- Build Tool: Gradle (Wrapper enabled)
+- Package Root: de.muenchen.aigner
+- License: Apache License 2.0 (with copyright notice set)
+- Spatial Partitioning: Sector grid (3D hash mapping via SectorCoords) to allow
+  fast neighbor lookups (O(1) bucket searches) across 100,000+ planets.
+- Design Patterns:
+  * Factory Pattern: GalaxyGenerator / Planet creation
+  * POJO / Component Separation: Clear divide between model, systems, and ui
+  * Separation of Concerns: Strict no-UI-calls policy inside core simulation classes
+
+
+3. CURRENT STATUS (WHAT HAS BEEN DONE)
+--------------------------------------------------------------------------------
+[x] Gradle build environment initialized and building cleanly.
+[x] Base package and folder scaffolding set up:
+    - core/ (GameEngine, GameState, StateManager)
+    - factory/ (GalaxyGenerator)
+    - model/ (event, faction, planet, resource)
+    - persistence/ (SaveManager placeholder)
+    - systems/ (CombatSystem, EconomySystem, EventSystem)
+    - ui/ (ConsoleUI, Renderer interface)
+    - util/ (SectorCoords record for spatial partitioning)
+[x] Open-source licensing: LICENSE (Apache 2.0) and README.md created.
+[x] PlanetType enum defined with:
+    - Habitability tiers (HOSTILE, HARSH, DECENT, EXCELLENT)
+    - Size ranges (minSize, maxSize)
+    - Generation rarity / weights
+    - Temperature ranges (temp_min, temp_max)
+[x] Planet entity defined with:
+    - Unique ID tracking (idCounter)
+    - Type, actual randomized size, and randomized temperature
+    - 3D coordinates (x, y, z)
+[x] GameState with Spatial Partitioning:
+    - Grid-based chunking with SectorCoords(int x, int y, int z)
+    - Fast proximity scan logic across the 27 neighboring cubes
+[x] Procedural Galaxy Generation:
+    - GalaxyGenerator capable of generating 100,000 planets using weighted
+      rarity selection and random naming prefixes/suffixes.
+
+
+4. NEXT STEPS & IMMEDIATE BACKLOG
+--------------------------------------------------------------------------------
+1. Planet Resource Generation (Current Priority):
+   - Extend PlanetType with resource affinities/probabilities (e.g., LAVA has
+     high Uranium/Iron, zero Water/Food; OCEAN has high Water/Food).
+   - Populate Planet.resources Map dynamically on instantiation based on these
+     type weights and temperature modifiers.
+
+2. Galaxy Layout Refinement:
+   - Wire GalaxyGenerator directly to inject generated planets into GameState.
+   - Refine 3D placement distribution (e.g., galactic disc or spiral arm math
+     rather than a uniform cube block).
+
+3. Faction & Governor Implementation:
+   - Implement Faction class and Governor personality profiles (greed, loyalty).
+   - Implement District container mapping to group planets under a Governor.
+
+4. Economy & Logistics Ticking:
+   - Implement EconomySystem calculating net yields per turn/tick.
+   - Implement transit loss / distance penalty between planets and the capital.
+
+5. CLI Game Loop:
+   - Implement ConsoleUI command loop (e.g., scan nearby planets, view empire
+     stockpiles, pass turn).
+================================================================================

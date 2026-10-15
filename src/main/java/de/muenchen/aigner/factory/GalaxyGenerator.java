@@ -13,16 +13,20 @@ public class GalaxyGenerator {
     private final Random random = new Random();
 
     public void generateGalaxy(GameState state, int planetCount) {
-        double range = 5000.0;
+        double radius = 3000.0; // Radius der Galaktischen Scheibe
+        double height = 400.0;  // Dicke der Scheibe
 
         for (int i = 0; i < planetCount; i++) {
             PlanetType type = pickRandomType();
             String name = generateRandomName();
 
-            // Zufällige 3D-Koordinaten im Raum
-            double x = (random.nextDouble() - 0.5) * range;
-            double y = (random.nextDouble() - 0.5) * range;
-            double z = (random.nextDouble() - 0.5) * range;
+            // Spiral/Disc Distribution (Zylinderkoordinaten in Kartesische umgerechnet)
+            double r = radius * Math.sqrt(random.nextDouble()); // Quadratwurzel für gleichmäßigere Flächenverteilung
+            double theta = random.nextDouble() * 2 * Math.PI;   // Winkel im Kreis
+
+            double x = r * Math.cos(theta);
+            double y = r * Math.sin(theta);
+            double z = (random.nextDouble() - 0.5) * height;    // Flache Scheibe in Z
 
             Planet p = new Planet(name, type, x, y, z);
             state.addPlanet(p);

@@ -1,5 +1,10 @@
 plugins {
     id 'java'
+    id 'application'
+}
+
+application {
+    mainClass = 'de.muenchen.aigner.Main'
 }
 
 group = 'de.muenchen.aigner'

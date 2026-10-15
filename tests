@@ -1,0 +1,48 @@
+# Test- und Verifikationsanleitung für Phase 1
+
+Diese Datei listet alle in Phase 1 durchgeführten Änderungen auf und beschreibt, wie du diese überprüfen kannst.
+
+---
+
+## 📋 Übersicht der Änderungen in Phase 1
+
+1. **Ressourcen-System (`ResourceType`, `PlanetType`, `Planet`)**:
+   - `ResourceType`-Enum erstellt (Energy, Water, Food, Power, Iron, Gold, Diamond, Uranium).
+   - `PlanetType` um spezifische Ressourcen-Affinitäten (`resourceAffinities`) erweitert.
+   - `Planet`-Konstruktor so angepasst, dass Ressourcen beim Erstellen dynamisch basierend auf dem Planetentyp und der Planetengröße generiert werden.
+
+2. **Galaktische Geometrie (`GalaxyGenerator`)**:
+   - Umstellung von einer simplen gleichmäßigen Würfelverteilung auf eine **galaktische Scheibe (Disc-Distribution)** mit Radius und Höhenbegrenzung (Zylinderkoordinaten).
+
+3. **Fraktionen & Gouverneure (`Faction`, `Governor`, `Stockpile`)**:
+   - `Faction`-Klasse für spielbare und KI-Fraktionen (inkl. Hauptwelt, kontrollierten Planeten und globalem Lagerbestand).
+   - `Governor`-Klasse für Gouverneurs-Persönlichkeiten (Loyalität, Gier und zugeordnete Planeten).
+   - `Stockpile`-Klasse zur zentralen Ressourcenverwaltung.
+
+4. **Test-Main-Klasse (`Main`)**:
+   - Ein ausführbares Beispiel in `Main.java` integriert, das die Galaxie generiert, Planeten-Ressourcen ausgibt und eine Fraktion mit Gouverneur initialisiert.
+
+---
+
+## 🔍 Wie du die Änderungen überprüfen kannst
+
+### 1. Per Gradle Build & Ausführung der Main-Klasse
+Da Java 21 benötigt wird, stelle sicher, dass du Java 21 aktiv hast (falls mehrere Java-Versionen installiert sind, z.B. via `export JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64`).
+
+Führe folgenden Befehl im Terminal aus:
+```bash
+./gradlew run
+```
+*(Alternativ kannst du das Projekt in deiner IDE wie IntelliJ IDEA öffnen und `Main.java` direkt ausführen).*
+
+**Erwartete Konsolenausgabe:**
+- Es wird eine Galaxie mit 100 Planeten in einer Scheibenform generiert.
+- Es werden Beispieldaten für einen Planeten ausgegeben (inkl. Name, Typ, Koordinaten und zufällig generierten Ressourcen wie Iron, Water, Energy etc.).
+- Es wird die Erstellung der Fraktion "Imperium of Man" und des Gouverneurs "Lord Commander Solar" mit ihren Attributen bestätigt.
+
+### 2. Manuelle Code-Prüfung
+Du kannst folgende Dateien im Code-Editor überprüfen:
+- `src/main/java/de/muenchen/aigner/model/resource/ResourceType.java` (Prüfe die definierten Ressourcentypen)
+- `src/main/java/de/muenchen/aigner/model/planet/PlanetType.java` (Prüfe die `resourceAffinities` pro Planetentyp)
+- `src/main/java/de/muenchen/aigner/factory/GalaxyGenerator.java` (Prüfe die mathematischen Formeln für die Scheibenverteilung `Math.sqrt` und `cos`/`sin`)
+- `src/main/java/de/muenchen/aigner/model/faction/Faction.java` & `Governor.java` (Prüfe die Datenstrukturen für Fraktionen und Gouverneure)
